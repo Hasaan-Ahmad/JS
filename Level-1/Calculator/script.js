@@ -6,11 +6,13 @@ let secondNumber = null;
 let operation = null;
 let result;
 let percentage;
+let justCalculated = false;
 
 buttons.forEach(function(button) {
     button.addEventListener("click", function() {
         if(button.textContent === 'AC')
         {
+            justCalculated = false;
             numbers_String = "";
             firstNumber = null;
             secondNumber = null;
@@ -48,25 +50,29 @@ buttons.forEach(function(button) {
             if(operation === '+'){
                 result = firstNumber + secondNumber
                 displayMain.textContent = result
+                justCalculated = true;
                 firstNumber = null;
                 secondNumber = null;
-                numbers_String = "";
+                numbers_String = String(result);
                 operation = null;
+
             }
             else if(operation === '−'){
                 result = firstNumber - secondNumber;
                 displayMain.textContent = result;
+                justCalculated = true;
                 firstNumber = null;
                 secondNumber = null;
-                numbers_String = ""
+                numbers_String = String(result)
                 operation = null;
             }
             else if(operation === '×'){
                 result = firstNumber * secondNumber;
                 displayMain.textContent = result;
+                justCalculated = true;
                 firstNumber = null;
                 secondNumber = null;
-                numbers_String = "";
+                numbers_String = String(result);
                 operation = null;
             }
             else if(operation === '÷'){
@@ -78,7 +84,7 @@ buttons.forEach(function(button) {
                     displayMain.textContent = result;
                     firstNumber = null;
                     secondNumber = null;
-                    numbers_String = "";
+                    numbers_String = String(result);
                     operation = null;
                 }
                 
@@ -88,6 +94,7 @@ buttons.forEach(function(button) {
         {
             numbers_String = numbers_String + button.textContent;
             displayMain.textContent = numbers_String;
+
         }
     });
 });
