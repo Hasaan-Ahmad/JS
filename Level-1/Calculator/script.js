@@ -32,7 +32,11 @@ buttons.forEach(function(button) {
             }
         }
         else if(button.textContent === "%"){
-            numbers_String = Number(numbers_String)
+            firstNumber = Number(numbers_String);
+            percentage = firstNumber / 100;
+            result = percentage;
+            displayMain.textContent = result;
+            numbers_String = String(result);
         }
         else if(button.classList.contains('btn-operator')){
             firstNumber = Number(numbers_String);
@@ -66,12 +70,18 @@ buttons.forEach(function(button) {
                 operation = null;
             }
             else if(operation === '÷'){
-                result = firstNumber / secondNumber;
-                displayMain.textContent = result;
-                firstNumber = null;
-                secondNumber = null;
-                numbers_String = "";
-                operation = null;
+                if(secondNumber === 0){
+                    displayMain.textContent = "Cannot Devide By Zero"
+                }
+                else{
+                    result = firstNumber / secondNumber;
+                    displayMain.textContent = result;
+                    firstNumber = null;
+                    secondNumber = null;
+                    numbers_String = "";
+                    operation = null;
+                }
+                
             }
         }
         else
